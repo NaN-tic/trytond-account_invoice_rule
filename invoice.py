@@ -57,6 +57,22 @@ class AccountInvoiceAccountRuleLine(ModelSQL, ModelView, MatchMixin):
     def search_company(cls, name, clause):
         return [('rule.%s' % name,) + tuple(clause[1:])]
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.rule:
+            parts.append(self.rule.rec_name)
+        if self.origin_account:
+            parts.append(self.origin_account.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('rule.rec_name', *clause[1:]),
+            ('origin_account.rec_name', *clause[1:]),
+            ]
+
 
 class AccountInvoice(metaclass=PoolMeta):
     __name__ = 'account.invoice'
