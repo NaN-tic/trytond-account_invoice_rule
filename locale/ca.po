@@ -65,3 +65,20 @@ msgstr "Regla compte factura"
 msgctxt "model:ir.ui.menu,name:menu_invoice_account_rule_form"
 msgid "Invoice Account Rules"
 msgstr "Regla compte factura"
+
+msgctxt "model:account.invoice.account.rule,string:"
+msgid "Account Invoice Account Rule"
+msgstr "Regla de comptes de factura"
+
+msgctxt "model:account.invoice.account.rule.line,string:"
+msgid "Account Invoice Account Rule Line"
+msgstr "Línia de regla de comptes de factura"
+
+msgctxt "model:ir.rule.group,name:rule_group_account_invoice_account_rule"
+msgid "User in company"
+msgstr "Usuari de l'empresa"
+
+msgctxt ""
+"model:ir.rule.group,name:rule_group_account_invoice_account_rule_line"
+msgid "User in company"
+msgstr "Usuari de l'empresa"
